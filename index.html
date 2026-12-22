@@ -477,9 +477,9 @@ html.ac-black .seg-ind{background:linear-gradient(135deg,#3a3f4b,#0b0d11)}
     <div class="set-bar"><button class="set-back" onclick="closePage()">‹</button><div class="set-title">Время закачки</div></div>
     <div class="set-body">
       <div class="settings-hint">Время закачки 1 куба, сек. Название можно изменить.</div>
-      <div class="name-row"><input type="text" id="setting_n_water" class="name-input" placeholder="Название"><input type="number" id="setting_t_water" class="time-input"></div>
-      <div class="name-row"><input type="text" id="setting_n_galit" class="name-input" placeholder="Название"><input type="number" id="setting_t_galit" class="time-input"></div>
-      <div class="name-row" style="border-bottom:none"><input type="text" id="setting_n_nitrate" class="name-input" placeholder="Название"><input type="number" id="setting_t_nitrate" class="time-input"></div>
+      <div class="name-row" style="flex-wrap:wrap;padding-top:10px"><div style="font-size:10px;font-weight:800;color:var(--text-s);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;width:100%">1 этап · Вода</div><input type="text" id="setting_n_water" class="name-input" placeholder="Название" style="width:0"><input type="number" id="setting_t_water" class="time-input" style="width:72px" aria-label="Время закачки воды, сек"></div>
+      <div class="name-row" style="flex-wrap:wrap;padding-top:10px"><div style="font-size:10px;font-weight:800;color:var(--text-s);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;width:100%">2 этап · Галит</div><input type="text" id="setting_n_galit" class="name-input" placeholder="Название" style="width:0"><input type="number" id="setting_t_galit" class="time-input" style="width:72px" aria-label="Время закачки галита, сек"></div>
+      <div class="name-row" style="flex-wrap:wrap;padding-top:10px;border-bottom:none"><div style="font-size:10px;font-weight:800;color:var(--text-s);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;width:100%">3 этап · Нитрат (можно назвать Амоний)</div><input type="text" id="setting_n_nitrate" class="name-input" placeholder="Название" style="width:0"><input type="number" id="setting_t_nitrate" class="time-input" style="width:72px" aria-label="Время закачки нитрата или амония, сек"></div>
       <button class="save-btn" onclick="saveSettings()">Сохранить</button>
     </div>
   </section>
@@ -704,7 +704,7 @@ function playBeep(f=880,d=80){
 }
 function playKey(k){
   const a=SOUNDS[k];if(!a)return;
-  try{Object.values(SOUNDS).forEach(s=>{s.pause();s.currentTime=0;});a.currentTime=0;a.play().catch(()=>{});}catch(e){}
+  try{Object.values(SOUNDS).forEach(s=>{s.pause();s.currentTime=0;});a.currentTime=0;a.play().catch(()=>{if(k==='start')playBeep(880,300);});}catch(e){}
 }
 function playSound(k){
   if(!voiceEnabled)return;
